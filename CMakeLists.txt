@@ -20,10 +20,16 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(ffmpeg REQUIRED IMPORTED_TARGET libavcodec libavformat libavutil libavfilter)
 
 # 添加子项目
-add_subdirectory(codecDemo)
+# add_subdirectory(codecDemo)
 
 # 获取源文件
 AUX_SOURCE_DIRECTORY(${CMAKE_CURRENT_SOURCE_DIR}/src/ SOURCE_FILES)
+AUX_SOURCE_DIRECTORY(${CMAKE_CURRENT_SOURCE_DIR}/codecDemo/src/ SOURCE_FILES)
+
+# 打印源文件
+FOREACH (F ${SOURCE_FILES})
+    MESSAGE(STATUS "SOURCE_FILES: ${F}")
+ENDFOREACH (F)
 
 # 生成可执行文件
 add_executable(main ${SOURCE_FILES})

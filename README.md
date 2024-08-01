@@ -3,3 +3,4 @@
 
 ## Demo
 - [Hello World](src/helloworld.cpp)
+- [H264 Encode Demo](codecDemo/src/h264CodecDemo.cpp)
